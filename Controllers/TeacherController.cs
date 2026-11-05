@@ -1,9 +1,7 @@
-﻿using Education.Data;
-using Education.Models;
+﻿using Education.Interfaces;
 using Education.Models.DTOs;
 using Education.Models.Mappers;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Education.Controllers
 {
@@ -11,32 +9,28 @@ namespace Education.Controllers
     [ApiController]
     public class TeacherController : ControllerBase
     {
-        private readonly ApplicationDbContext _context;
+        private readonly ITeacherRepository _teacherRepo;
+        private readonly ISchoolRepository _schoolRepo;
 
-        public TeacherController(ApplicationDbContext context)
+        public TeacherController(ITeacherRepository teacherRepo, ISchoolRepository schoolRepo)
         {
-            _context = context;
+            _teacherRepo = teacherRepo;
+            _schoolRepo = schoolRepo;
         }
 
-        
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var teachers = await _context.Teachers
-                .Where(t => !t.IsDeleted)
-                .Select(t => t.ToTeacherDto())
-                .ToListAsync();
-
-            return Ok(teachers);
+            var teachers = await _teacherRepo.GetAllAsync();
+            var teacherDto = teachers.Select(t => t.ToTeacherDto()).ToList();
+            return Ok(teacherDto);
         }
 
-        
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById([FromRoute] int id)
         {
-            var teacher = await _context.Teachers.FindAsync(id);
-
-            if (teacher == null || teacher.IsDeleted)
+            var teacher = await _teacherRepo.GetByIdAsync(id);
+            if (teacher == null)
             {
                 return NotFound($"Teacher with Id {id} not found.");
             }
@@ -44,7 +38,6 @@ namespace Education.Controllers
             return Ok(teacher.ToTeacherDto());
         }
 
-        
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] TeacherRequestDto dto)
         {
@@ -53,55 +46,43 @@ namespace Education.Controllers
                 return BadRequest(ModelState);
             }
 
-            var schoolExists = await _context.Schools.AnyAsync(s => s.Id == dto.SchoolId && !s.IsDeleted);
+            var schoolExists = await _schoolRepo.SchoolExistsAsync(dto.SchoolId);
             if (!schoolExists)
             {
                 return BadRequest("Associated School not found.");
             }
 
             var teacherModel = dto.ToTeacherFromRequestDto(dto.SchoolId);
-            await _context.Teachers.AddAsync(teacherModel);
-            await _context.SaveChangesAsync();
+            await _teacherRepo.CreateAsync(teacherModel);
 
             return CreatedAtAction(nameof(GetById), new { id = teacherModel.Id }, teacherModel.ToTeacherDto());
         }
 
-        
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update([FromRoute] int id, [FromBody] TeacherRequestDto dto)
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update([FromRoute] int id, [FromBody] TeacherRequestDto updateDto)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var teacher = await _context.Teachers.FindAsync(id);
-            if (teacher == null || teacher.IsDeleted)
+            var teacherModel = await _teacherRepo.UpdateAsync(id, updateDto);
+            if (teacherModel == null)
             {
                 return NotFound($"Teacher with Id {id} not found.");
             }
 
-            teacher.Name = dto.Name;
-            teacher.Email = dto.Email;
-            teacher.Salary = dto.Salary;
-            teacher.SchoolId = dto.SchoolId;
-
-            await _context.SaveChangesAsync();
-            return Ok(teacher.ToTeacherDto());
+            return Ok(teacherModel.ToTeacherDto());
         }
 
-        
-        [HttpDelete("{id}")]
+        [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete([FromRoute] int id)
         {
-            var teacher = await _context.Teachers.FindAsync(id);
-            if (teacher == null || teacher.IsDeleted)
+            var teacherModel = await _teacherRepo.DeleteAsync(id);
+            if (teacherModel == null)
             {
                 return NotFound($"Teacher with Id {id} not found.");
             }
-
-            teacher.IsDeleted = true;
-            await _context.SaveChangesAsync();
 
             return Ok(new { message = "Teacher soft-deleted successfully." });
         }
