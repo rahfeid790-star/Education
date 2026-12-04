@@ -33,6 +33,9 @@ namespace Education.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -50,6 +53,7 @@ namespace Education.Migrations
                         {
                             Id = 1,
                             Address = "Cairo",
+                            IsDeleted = false,
                             Name = "Al-Najah School",
                             Phone = "01000000001"
                         },
@@ -57,6 +61,7 @@ namespace Education.Migrations
                         {
                             Id = 2,
                             Address = "Giza",
+                            IsDeleted = false,
                             Name = "Al-Amal School",
                             Phone = "01000000002"
                         },
@@ -64,6 +69,7 @@ namespace Education.Migrations
                         {
                             Id = 3,
                             Address = "Alexandria",
+                            IsDeleted = false,
                             Name = "Future Leaders School",
                             Phone = "01000000003"
                         });
@@ -84,6 +90,9 @@ namespace Education.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -103,6 +112,7 @@ namespace Education.Migrations
                             Id = 1,
                             Age = 15,
                             Grade = "10th",
+                            IsDeleted = false,
                             Name = "Omar Mohamed",
                             SchoolId = 1
                         },
@@ -111,6 +121,7 @@ namespace Education.Migrations
                             Id = 2,
                             Age = 16,
                             Grade = "11th",
+                            IsDeleted = false,
                             Name = "Sara Ibrahim",
                             SchoolId = 1
                         },
@@ -119,6 +130,7 @@ namespace Education.Migrations
                             Id = 3,
                             Age = 15,
                             Grade = "10th",
+                            IsDeleted = false,
                             Name = "Youssef Mahmoud",
                             SchoolId = 2
                         });
@@ -139,6 +151,9 @@ namespace Education.Migrations
                     b.Property<int>("CreditHours")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<int>("TeacherId")
                         .HasColumnType("int");
 
@@ -158,6 +173,7 @@ namespace Education.Migrations
                             Id = 1,
                             Code = "MATH101",
                             CreditHours = 3,
+                            IsDeleted = false,
                             TeacherId = 1,
                             Title = "Mathematics"
                         },
@@ -166,6 +182,7 @@ namespace Education.Migrations
                             Id = 2,
                             Code = "PHYS101",
                             CreditHours = 4,
+                            IsDeleted = false,
                             TeacherId = 2,
                             Title = "Physics"
                         },
@@ -174,6 +191,7 @@ namespace Education.Migrations
                             Id = 3,
                             Code = "CS101",
                             CreditHours = 3,
+                            IsDeleted = false,
                             TeacherId = 3,
                             Title = "Computer Science"
                         });
@@ -190,6 +208,9 @@ namespace Education.Migrations
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -212,6 +233,7 @@ namespace Education.Migrations
                         {
                             Id = 1,
                             Email = "ahmed@mail.com",
+                            IsDeleted = false,
                             Name = "Ahmed Ali",
                             Salary = 8000m,
                             SchoolId = 1
@@ -220,6 +242,7 @@ namespace Education.Migrations
                         {
                             Id = 2,
                             Email = "mona@mail.com",
+                            IsDeleted = false,
                             Name = "Mona Hassan",
                             Salary = 8500m,
                             SchoolId = 1
@@ -228,6 +251,7 @@ namespace Education.Migrations
                         {
                             Id = 3,
                             Email = "khaled@mail.com",
+                            IsDeleted = false,
                             Name = "Khaled Omar",
                             Salary = 9000m,
                             SchoolId = 2

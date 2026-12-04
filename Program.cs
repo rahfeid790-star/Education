@@ -1,7 +1,7 @@
 using Education.Data;
 using Education.Interfaces;
 using Education.Middleware;
-
+using Education.Fillters;
 using Education.Repository;
 using FluentValidation;
 using FluentValidation.AspNetCore;
@@ -9,14 +9,17 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 
-builder.Services.AddControllers();
+
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<ValidatorFilter>();
+});
 builder.Services.AddScoped<ISchoolRepository, SchoolRepository>();
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 builder.Services.AddScoped<ITeacherRepository, TeacherRepository>();
 builder.Services.AddScoped<ISubjectRepository, SubjectRepository>();
-builder.Services.AddControllers();
+
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
 
@@ -32,7 +35,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

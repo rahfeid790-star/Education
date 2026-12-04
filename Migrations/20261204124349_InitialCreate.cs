@@ -20,7 +20,8 @@ namespace Education.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Phone = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Phone = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -36,7 +37,8 @@ namespace Education.Migrations
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Age = table.Column<int>(type: "int", nullable: false),
                     Grade = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    SchoolId = table.Column<int>(type: "int", nullable: false)
+                    SchoolId = table.Column<int>(type: "int", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -58,7 +60,8 @@ namespace Education.Migrations
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Salary = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    SchoolId = table.Column<int>(type: "int", nullable: false)
+                    SchoolId = table.Column<int>(type: "int", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -80,7 +83,8 @@ namespace Education.Migrations
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Code = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     CreditHours = table.Column<int>(type: "int", nullable: false),
-                    TeacherId = table.Column<int>(type: "int", nullable: false)
+                    TeacherId = table.Column<int>(type: "int", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -95,42 +99,42 @@ namespace Education.Migrations
 
             migrationBuilder.InsertData(
                 table: "Schools",
-                columns: new[] { "Id", "Address", "Name", "Phone" },
+                columns: new[] { "Id", "Address", "IsDeleted", "Name", "Phone" },
                 values: new object[,]
                 {
-                    { 1, "Cairo", "Al-Najah School", "01000000001" },
-                    { 2, "Giza", "Al-Amal School", "01000000002" },
-                    { 3, "Alexandria", "Future Leaders School", "01000000003" }
+                    { 1, "Cairo", false, "Al-Najah School", "01000000001" },
+                    { 2, "Giza", false, "Al-Amal School", "01000000002" },
+                    { 3, "Alexandria", false, "Future Leaders School", "01000000003" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Students",
-                columns: new[] { "Id", "Age", "Grade", "Name", "SchoolId" },
+                columns: new[] { "Id", "Age", "Grade", "IsDeleted", "Name", "SchoolId" },
                 values: new object[,]
                 {
-                    { 1, 15, "10th", "Omar Mohamed", 1 },
-                    { 2, 16, "11th", "Sara Ibrahim", 1 },
-                    { 3, 15, "10th", "Youssef Mahmoud", 2 }
+                    { 1, 15, "10th", false, "Omar Mohamed", 1 },
+                    { 2, 16, "11th", false, "Sara Ibrahim", 1 },
+                    { 3, 15, "10th", false, "Youssef Mahmoud", 2 }
                 });
 
             migrationBuilder.InsertData(
                 table: "Teachers",
-                columns: new[] { "Id", "Email", "Name", "Salary", "SchoolId" },
+                columns: new[] { "Id", "Email", "IsDeleted", "Name", "Salary", "SchoolId" },
                 values: new object[,]
                 {
-                    { 1, "ahmed@mail.com", "Ahmed Ali", 8000m, 1 },
-                    { 2, "mona@mail.com", "Mona Hassan", 8500m, 1 },
-                    { 3, "khaled@mail.com", "Khaled Omar", 9000m, 2 }
+                    { 1, "ahmed@mail.com", false, "Ahmed Ali", 8000m, 1 },
+                    { 2, "mona@mail.com", false, "Mona Hassan", 8500m, 1 },
+                    { 3, "khaled@mail.com", false, "Khaled Omar", 9000m, 2 }
                 });
 
             migrationBuilder.InsertData(
                 table: "Subjects",
-                columns: new[] { "Id", "Code", "CreditHours", "TeacherId", "Title" },
+                columns: new[] { "Id", "Code", "CreditHours", "IsDeleted", "TeacherId", "Title" },
                 values: new object[,]
                 {
-                    { 1, "MATH101", 3, 1, "Mathematics" },
-                    { 2, "PHYS101", 4, 2, "Physics" },
-                    { 3, "CS101", 3, 3, "Computer Science" }
+                    { 1, "MATH101", 3, false, 1, "Mathematics" },
+                    { 2, "PHYS101", 4, false, 2, "Physics" },
+                    { 3, "CS101", 3, false, 3, "Computer Science" }
                 });
 
             migrationBuilder.CreateIndex(

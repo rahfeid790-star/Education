@@ -9,6 +9,7 @@ namespace Education.Validators
         {
             RuleFor(x => x.Name)
                 .NotEmpty().WithMessage("Teacher name is required.")
+                .MinimumLength(3).WithMessage("Teacher name must be at least 3 characters.")
                 .MaximumLength(100).WithMessage("Teacher name cannot exceed 100 characters.");
 
             RuleFor(x => x.Email)

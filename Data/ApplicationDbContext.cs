@@ -18,7 +18,7 @@
             {
                 base.OnModelCreating(modelBuilder);
 
-                // Seeding Data (3 Items per Table minimum)
+                
                 modelBuilder.Entity<School>().HasData(
                     new School { Id = 1, Name = "Al-Najah School", Address = "Cairo", Phone = "01000000001" },
                     new School { Id = 2, Name = "Al-Amal School", Address = "Giza", Phone = "01000000002" },
